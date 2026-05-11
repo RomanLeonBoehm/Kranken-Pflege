@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kranken- &amp; Pflegeversicherung – Lernapp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f1117;
+    --bg-2: #14171f;
+    --card: #1a1d27;
+    --border: #2a2d3a;
+    --border-soft: #22252f;
+    --accent: #6c8fff;
+    --accent2: #ff6b6b;
+    --green: #4ecb71;
+    --yellow: #ffd166;
+    --purple: #a78bfa;
+    --text: #e8eaf0;
+    --muted: #7a7f9a;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(108,143,255,0.08), transparent 50%),
+      radial-gradient(circle at 80% 100%, rgba(167,139,250,0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  .header h1 span { color: var(--accent); font-style: italic; }
+
+  .header p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* MODE SELECTOR */
+  .mode-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.5s ease 0.1s both;
+  }
+
+  .mode-btn {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mode-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(108,143,255,0.1);
+  }
+
+  /* FILTER ROW */
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11.5px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .filter-btn.on {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    background: rgba(255,209,102,0.08);
+  }
+
+  /* OVERVIEW CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    animation: fadeUp 0.5s ease 0.2s both;
+  }
+
+  .law-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    transition: all 0.25s;
+  }
+
+  .law-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(108,143,255,0.1);
+  }
+
+  .law-card .icon { font-size: 28px; margin-bottom: 10px; }
+  .law-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+
+  .law-card ul { list-style: none; }
+  .law-card ul li {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    gap: 8px;
+    line-height: 1.45;
+  }
+  .law-card ul li:last-child { border-bottom: none; }
+  .law-card ul li::before {
+    content: "→";
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  /* KEY-FACTS BOX */
+  .keyfacts {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+
+  .keyfacts h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--yellow);
+  }
+
+  .keyfacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+
+  .keyfact {
+    background: rgba(255,255,255,0.02);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .keyfact-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .keyfact-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  /* FLASHCARDS */
+  .fc-wrapper { animation: fadeUp 0.4s ease both; }
+
+  .flashcard {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 30px 50px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .flashcard:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 24px rgba(108,143,255,0.1);
+  }
+
+  .fc-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .fc-text-q {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(18px, 3vw, 22px);
+    line-height: 1.4;
+    max-width: 620px;
+  }
+
+  .fc-text-a {
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 620px;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .fc-hint {
+    position: absolute;
+    bottom: 16px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .fc-answer {
+    background: rgba(78,203,113,0.04);
+    border-color: var(--green);
+    display: none;
+  }
+
+  .fc-answer.show {
+    display: flex;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .fc-answer .fc-label { color: var(--green); }
+
+  .fc-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .fc-nav button {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .fc-nav button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .fc-counter {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* QUIZ */
+  .quiz-wrapper { animation: fadeUp 0.4s ease both; }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 999px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 16px;
+  }
+
+  .q-meta {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-type-badge {
+    background: rgba(108,143,255,0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 10px;
+  }
+
+  .q-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(18px, 3vw, 22px);
+    line-height: 1.45;
+    margin-bottom: 22px;
+  }
+
+  .q-context {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    line-height: 1.6;
+  }
+
+  .q-context strong { color: var(--text); font-weight: 500; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.45;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(108,143,255,0.08);
+  }
+
+  .option-btn.correct {
+    border-color: var(--green) !important;
+    background: rgba(78,203,113,0.1) !important;
+    color: var(--green) !important;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--accent2) !important;
+    background: rgba(255,107,107,0.1) !important;
+    color: var(--accent2) !important;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .explanation {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: rgba(108,143,255,0.06);
+    border: 1px solid rgba(108,143,255,0.2);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    display: none;
+  }
+
+  .explanation.show { display: block; animation: fadeUp 0.3s ease; }
+  .explanation strong { color: var(--text); }
+
+  .calc-block {
+    margin-top: 10px;
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    font-family: 'DM Sans', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.7;
+    border: 1px solid var(--border-soft);
+  }
+
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: opacity 0.2s, transform 0.1s;
+    display: none;
+  }
+
+  .next-btn:hover { opacity: 0.9; }
+  .next-btn:active { transform: translateY(1px); }
+  .next-btn.show { display: block; animation: fadeUp 0.3s ease; }
+
+  /* RESULT */
+  .result-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 40px 30px;
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+  }
+
+  .result-emoji { font-size: 44px; }
+
+  .result-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 76px;
+    line-height: 1;
+    margin: 14px 0;
+  }
+
+  .result-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .result-bars {
+    text-align: left;
+    margin-bottom: 26px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .result-bar-item { margin-bottom: 12px; }
+
+  .result-bar-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .result-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .result-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease;
+  }
+
+  .restart-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .restart-btn:hover { background: rgba(108,143,255,0.1); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 24px 16px 60px; }
+    .question-card, .result-card, .flashcard, .law-card, .keyfacts { padding: 22px; }
+    .flashcard { padding: 30px 20px 44px; min-height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="header">
+    <h1>Kranken- &amp; <span>Pflegeversicherung</span></h1>
+    <p>GKV · PKV · Beihilfe · JAEG · Krankentagegeld · Kindernachversicherung</p>
+  </header>
+
+  <nav class="mode-selector">
+    <button class="mode-btn active" onclick="setMode('overview')">📋 Übersicht</button>
+    <button class="mode-btn" onclick="setMode('flashcards')">🃏 Karteikarten</button>
+    <button class="mode-btn" onclick="setMode('quiz')">🧠 Quiz</button>
+  </nav>
+
+  <main id="app"></main>
+</div>
+
+<script>
+// ============================================================
+// DATEN
+// ============================================================
+
+const keyFacts2026 = [
+  { label: "JAEG monatlich", value: "6.450,00 €" },
+  { label: "JAEG jährlich", value: "77.400,00 €" },
+  { label: "BBG KV/PV monatlich", value: "5.812,50 €" },
+  { label: "BBG KV/PV jährlich", value: "69.750,00 €" },
+  { label: "BBG RV/AL monatlich", value: "8.050,00 €" },
+  { label: "BBG RV/AL jährlich", value: "101.400,00 €" },
+  { label: "GKV-Beitrag", value: "14,6 %" },
+  { label: "Zusatzbeitrag Ø", value: "2,9 %" },
+  { label: "Pflegeversicherung", value: "3,6 %" },
+  { label: "Höchstbeitrag GKV", value: "424,31 € + ZB" },
+  { label: "Max. AG-Zuschuss KV", value: "508,59 €" },
+  { label: "Max. AG-Zuschuss PflV", value: "104,63 €" }
+];
+
+const topics = [
+  { name: "GKV — Grundlagen", abbr: "GKV", icon: "🏥", points: [
+    "Pflichtversichert: alle AN unter JAEG (77.400 €/Jahr)",
+    "Freiwillig versichert: AN über JAEG",
+    "Familienversicherung: Ehepartner & Kinder beitragsfrei",
+    "Beitragssatz 2026: 14,6 % + Ø 2,9 % Zusatzbeitrag",
+    "AG und AN zahlen je die Hälfte",
+    "BBG: 5.812,50 €/Monat → Höchstbeitrag 424,31 €",
+    "Solidaritätsprinzip: Beitrag nach Einkommen, nicht Risiko",
+    "Kontrahierungszwang: GKV muss aufnehmen"
+  ]},
+  { name: "PKV — Grundlagen", abbr: "PKV", icon: "🏨", points: [
+    "Offen für: Selbstständige, Freiberufler, Beamte, AN über JAEG",
+    "Substitutive KV: ersetzt die GKV-Pflicht",
+    "Äquivalenzprinzip: Beitrag nach Alter, Gesundheit, Leistungen",
+    "Muss Basistarif anbieten (≈ GKV-Niveau)",
+    "AG zahlt max. 50 % des GKV-Höchstbeitrags (508,59 € + 104,63 €)",
+    "Alterungsrückstellungen (Sparteil) ab ~55. Lebensjahr",
+    "10 % Vorsorgezuschlag (21.–60. Lj.) vorgeschrieben",
+    "Kündigungsrecht des VR ist ausgeschlossen"
+  ]},
+  { name: "Beihilfe (Beamte)", abbr: "Beihilfe", icon: "⚖️", points: [
+    "Beamter selbst: 50 % Beihilfe",
+    "Bei 2+ Kindern: 70 % für den Beamten",
+    "Versorgungsempfänger (Pension): 70 %",
+    "Ehegatte (EK ≤ 21.832 € in 2025): 70 %",
+    "Berücksichtigungsfähige Kinder: 80 %",
+    "Elternzeit: 70 % Beihilfe",
+    "Kind = bei Kindergeldanspruch (bis 25. Lj. bei Ausbildung)",
+    "Restkosten über PKV (Quotentarif/Restkostentarif)"
+  ]},
+  { name: "Versicherungspflicht", abbr: "VPflicht", icon: "📊", points: [
+    "JAEG 2026: 77.400 €/Jahr (6.450 €/Monat)",
+    "Unter JAEG: Pflicht in GKV",
+    "Über JAEG: Wechsel in PKV möglich (Voraussage Folgejahr)",
+    "55+ Lj.: keine Rückkehr in GKV, wenn 5 J. vorher privat",
+    "JAEG-Einkommen: Brutto + VWL + regelmäßige Sachbezüge + pauschale Überstunden",
+    "Nicht JAEG: Sachleistungen (Essen, Kleidung), einmalige Boni",
+    "Befreiung möglich bei JAEG-Erhöhung",
+    "Beamte: versicherungsfrei in GKV"
+  ]},
+  { name: "Krankengeld / KTG", abbr: "KTG", icon: "💊", points: [
+    "Lohnfortzahlung AG: 6 Wochen (42 Tage)",
+    "GKV-Krankengeld: ab 7. Woche, max. 78 Wochen in 3 J.",
+    "Krankengeld: 70 % brutto, max. 90 % netto",
+    "Davon 50 % SV-Beiträge (RV, AL, PflV) abziehen",
+    "PKV-KTG: ab dem 43. Tag (Bereicherungsverbot bei GKV-Vers.)",
+    "Selbstständige PKV: KTG ab frei wählbarem Tag",
+    "Selbstständige GKV ermäßigt: kein Krankengeld",
+    "Selbstständige GKV normal: Krankengeld ab 7. Wo."
+  ]},
+  { name: "Kinder & Familie", abbr: "Familie", icon: "👨‍👩‍👧", points: [
+    "Familienversicherung GKV: beitragsfrei wenn Ehepartner/Kind ohne EK",
+    "Kind kann NICHT in GKV-FamV wenn: Eltern verheiratet + 1 PKV + PKV-EK > JAEG + PKV-EK > Partner-EK",
+    "Kindernachversicherung PKV: 3 Mon. Wartezeit eines Elternteils, Anmeldung innerhalb 2 Mon.",
+    "Geburt: keine Risikoprüfung, kein Risikozuschlag",
+    "Adoption: mit Risikoprüfung, Zuschlag bis 100 %",
+    "Elternzeit GKV: beitragsfrei mitversichert",
+    "Elternzeit PKV: voller Beitrag (oft 100 %, kein AG-Zuschuss)",
+    "Beamte in Elternzeit: PKV bleibt, Beihilfe (70 %) bleibt"
+  ]}
+];
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+
+const flashcards = [
+  // GKV
+  { topic:"GKV", q:"Wie hoch ist der GKV-Beitragssatz 2026?", a:"14,6 % des Bruttoeinkommens + durchschnittlich 2,9 % Zusatzbeitrag. AG und AN tragen jeweils die Hälfte (also 7,3 % + 1,45 %)." },
+  { topic:"GKV", q:"Was ist die BBG (Beitragsbemessungsgrenze) und wie hoch ist sie 2026?", a:"Die BBG ist die Obergrenze, bis zu der Beiträge erhoben werden. KV/PV: 5.812,50 €/Monat (69.750 €/Jahr). RV/AL: 8.050 €/Monat (101.400 €/Jahr)." },
+  { topic:"GKV", q:"Was bedeutet 'Kontrahierungszwang' bei der GKV?", a:"Annahmezwang: Die Krankenkasse MUSS jeden Versicherungspflichtigen aufnehmen – unabhängig von Alter, Gesundheit oder Einkommen." },
+  { topic:"GKV", q:"Wer kann beitragsfrei in der Familienversicherung mitversichert werden?", a:"Ehepartner und Kinder ohne eigenes Einkommen (oder nur Minijob unter Geringfügigkeitsgrenze)." },
+  { topic:"GKV", q:"Was ist das Solidaritätsprinzip?", a:"Beiträge richten sich nach dem Einkommen, nicht nach dem individuellen Krankheitsrisiko. Alle Versicherten zahlen solidarisch in einen Topf." },
+  { topic:"GKV", q:"Wie hoch ist der monatliche Höchstbeitrag zur GKV ohne Zusatzbeitrag?", a:"14,6 % von 5.812,50 € (BBG) = 848,62 €. AN-Anteil davon: 424,31 €." },
+
+  // PKV
+  { topic:"PKV", q:"Was ist eine 'substitutive' Krankenversicherung?", a:"Die PKV ersetzt die GKV-Pflicht. Sie erfüllt die allgemeine Krankenversicherungspflicht in Deutschland anstelle der GKV." },
+  { topic:"PKV", q:"Wer kann sich privat krankenversichern?", a:"Selbstständige, Freiberufler (Anwälte, Notare, Apotheker), Beamte, Beamtenanwärter, AN über JAEG, freiwillige GKV-Mitglieder." },
+  { topic:"PKV", q:"Wonach richten sich die PKV-Beiträge (Äquivalenzprinzip)?", a:"Nach: 1) Alter beim Eintritt, 2) Gesundheitszustand, 3) gewählten Leistungen. NICHT nach dem Einkommen." },
+  { topic:"PKV", q:"Was sind Alterungsrückstellungen?", a:"Spar-Anteil im Beitrag. Junge zahlen mehr als nötig (Sparteil), älter werden sie verbraucht. Ziel: stabilisierte Beiträge im Alter." },
+  { topic:"PKV", q:"Wie hoch ist der Vorsorgezuschlag in der PKV und für wen gilt er?", a:"10 % auf den Bruttobeitrag. Pflicht für alle Krankheitskostentarife vom 21.–60. Lebensjahr. Nicht für Zusatzversicherungen oder Risikozuschläge." },
+  { topic:"PKV", q:"Welche 4 Punkte muss eine substitutive PKV nach § 146 VAG erfüllen?", a:"1) Alterungsrückstellungen bilden, 2) ordentliches Kündigungsrecht des VR ausgeschlossen, 3) Tarifwechselrecht des VN, 4) (teilweise) Übertragbarkeit der Alterungsrückstellungen." },
+
+  // Beihilfe
+  { topic:"Beihilfe", q:"Wie hoch ist der Beihilfeanspruch für den Beamten selbst?", a:"50 %. Bei mindestens 2 berücksichtigungsfähigen Kindern erhöht sich der Anspruch auf 70 %." },
+  { topic:"Beihilfe", q:"Wie hoch ist die Beihilfe für berücksichtigungsfähige Kinder?", a:"80 % für jedes Kind, solange Kindergeldanspruch besteht (i.d.R. bis 25. Lj. bei Ausbildung/Studium)." },
+  { topic:"Beihilfe", q:"Wann ist der Ehegatte 'berücksichtigungsfähig'?", a:"Wenn das Jahreseinkommen unter 21.832 € (2025) liegt. Dann bekommt er/sie 70 % Beihilfe." },
+  { topic:"Beihilfe", q:"Wie hoch ist die Beihilfe für Versorgungsempfänger (Pensionäre)?", a:"70 %. Restkosten von 30 % können über die PKV abgesichert werden." },
+  { topic:"Beihilfe", q:"Was passiert mit dem Beihilfeanspruch in der Elternzeit?", a:"Während der Elternzeit erhöht sich der Beihilfeanspruch des Beamten auf 70 %." },
+
+  // VPflicht
+  { topic:"VPflicht", q:"Was bedeutet die JAEG?", a:"JahresArbeitsEntgeltGrenze – Schwelle für die KV-Pflicht. 2026: 77.400 €/Jahr (6.450 €/Monat). Darüber: Wechsel in PKV möglich." },
+  { topic:"VPflicht", q:"Welche Einkünfte zählen zum JAEG-Einkommen?", a:"Brutto + VWL + regelmäßige Sachbezüge + pauschal vergütete Überstunden (Fixum) + zweiter Minijob. NICHT: einmalige Boni, kostenlose Berufskleidung, Essenszuschüsse." },
+  { topic:"VPflicht", q:"Was gilt für Personen über 55, die wieder versicherungspflichtig würden?", a:"Versicherungsfrei in der GKV, wenn sie in den 5 Jahren vorher überwiegend (≥ 2,5 J.) privat oder versicherungsfrei waren. Soll Missbrauch der GKV verhindern." },
+  { topic:"VPflicht", q:"Was passiert, wenn ein Privatversicherter durch JAEG-Erhöhung wieder versicherungspflichtig wird?", a:"Er kann einen Antrag auf Befreiung von der GKV-Versicherungspflicht stellen und in der PKV bleiben." },
+  { topic:"VPflicht", q:"Wie können Selbstständige zurück in die GKV?", a:"Nur wenn: 1) sie ihre Selbstständigkeit aufgeben UND als AN unter JAEG verdienen, 2) arbeitslos werden, 3) Arbeitszeit reduzieren, 4) JAEG angehoben wird. Über 55 Lj. meist nicht mehr möglich." },
+
+  // KTG
+  { topic:"KTG", q:"Wie lange zahlt der Arbeitgeber Entgeltfortzahlung im Krankheitsfall?", a:"6 Wochen (42 Tage) volles Gehalt." },
+  { topic:"KTG", q:"Wie hoch ist das Krankengeld der GKV?", a:"70 % des Bruttoarbeitsentgelts (bis BBG), maximal 90 % des letzten Nettogehalts. Davon werden noch 50 % der SV-Beiträge zu RV, AL und PflV abgezogen." },
+  { topic:"KTG", q:"Wie lange wird GKV-Krankengeld maximal gezahlt?", a:"Höchstens 78 Wochen innerhalb von 3 Jahren wegen derselben Krankheit." },
+  { topic:"KTG", q:"Ab wann zahlt das PKV-Krankentagegeld bei GKV-Versicherten und warum?", a:"Ab dem 43. Tag – wegen des Bereicherungsverbots. Bis dahin zahlt der AG (42 Tage) und ab dem 43. Tag die GKV (Krankengeld)." },
+  { topic:"KTG", q:"Welches Problem haben GKV-versicherte Selbstständige mit ermäßigtem Beitragssatz?", a:"Sie haben KEIN Krankengeld (§ 44 (2) Nr. 2 SGB V). Im Krankheitsfall kein Einkommen – privates KTG dringend nötig." },
+
+  // Familie
+  { topic:"Familie", q:"Wann KANN ein Kind NICHT in der GKV-Familienversicherung mitversichert werden?", a:"Wenn ALLE 4 Voraussetzungen erfüllt sind: 1) Eltern verheiratet/verpartnert, 2) ein Elternteil in PKV, 3) PKV-Elternteil über JAEG, 4) PKV-Elternteil verdient mehr als der GKV-Elternteil." },
+  { topic:"Familie", q:"Wie funktioniert die Kindernachversicherung in der PKV bei Geburt?", a:"Voraussetzung: Ein Elternteil ist seit mind. 3 Monaten versichert. Anmeldung innerhalb 2 Monaten nach Geburt (rückwirkend). KEINE Risikoprüfung, KEIN Risikozuschlag, KEINE Wartezeiten." },
+  { topic:"Familie", q:"Was ist anders bei der Kindernachversicherung von Adoptivkindern?", a:"Bei Adoption: MIT Risikoprüfung und MIT Risikozuschlag (max. 100 %). Voraussetzungen und Fristen sonst gleich wie bei Geburt." },
+  { topic:"Familie", q:"Was passiert mit der PKV in der Elternzeit?", a:"Die PKV bleibt bestehen, aber der Beitrag muss weiter bezahlt werden – oft sogar zu 100 %, weil der AG-Zuschuss wegfällt. In der GKV ist man dagegen beitragsfrei mitversichert." }
+];
+
+// ============================================================
+// QUIZ FRAGEN
+// ============================================================
+
+const allQuestions = [
+  // ============== GKV (10) ==============
+  { topic:"GKV", type:"Grundwissen", q:"Wie hoch ist der allgemeine Beitragssatz zur GKV 2026?",
+    options:["13,5 %", "14,6 %", "15,6 %", "16,2 %"],
+    correct:1,
+    explanation:"Der allgemeine Beitragssatz beträgt 14,6 % des Bruttoeinkommens. AG und AN tragen jeweils die Hälfte (7,3 %)." },
+
+  { topic:"GKV", type:"Grundwissen", q:"Wie hoch ist der durchschnittliche Zusatzbeitrag 2026?",
+    options:["1,7 %", "2,5 %", "2,9 %", "3,4 %"],
+    correct:2,
+    explanation:"Der durchschnittliche Zusatzbeitrag beträgt 2,9 % und wird ebenfalls zur Hälfte von AG und AN getragen." },
+
+  { topic:"GKV", type:"Rechenaufgabe", q:"Wie hoch ist der AN-Anteil zur GKV (ohne Zusatzbeitrag) bei einem Bruttogehalt von 4.000 €?",
+    context:"Bruttogehalt 4.000 €. AN-Anteil GKV ohne Zusatzbeitrag = 7,3 %.",
+    options:["146 €", "292 €", "358 €", "584 €"],
+    correct:1,
+    explanation:"4.000 € × 7,3 % = 292 €. Der AN trägt 7,3 % vom Brutto (die andere Hälfte zahlt der AG)." },
+
+  { topic:"GKV", type:"Rechenaufgabe", q:"Wie hoch ist der maximale AN-Beitrag zur GKV (ohne Zusatzbeitrag) bei einem Bruttogehalt von 12.500 €?",
+    context:"Brutto 12.500 € liegt über der BBG (5.812,50 €). Beitrag wird nur bis BBG erhoben.",
+    options:["912,50 €", "424,31 €", "508,59 €", "848,62 €"],
+    correct:1,
+    explanation:"7,3 % von der BBG 5.812,50 € = 424,31 €. Egal wie hoch das Einkommen ist – über der BBG zahlt der AN maximal diesen Betrag." },
+
+  { topic:"GKV", type:"Grundwissen", q:"Was bedeutet 'Kontrahierungszwang' bei der GKV?",
+    options:["Pflicht zur Beitragszahlung", "Annahmezwang der Krankenkasse", "Bindung an einen Hausarzt", "Pflicht zur Vorsorgeuntersuchung"],
+    correct:1,
+    explanation:"Kontrahierungszwang = Annahmezwang: Die GKV MUSS jeden Versicherungspflichtigen aufnehmen, unabhängig von Alter, Gesundheit oder Einkommen." },
+
+  { topic:"GKV", type:"Grundwissen", q:"Welches Prinzip liegt der GKV zugrunde?",
+    options:["Äquivalenzprinzip", "Solidaritätsprinzip", "Verursacherprinzip", "Subsidiaritätsprinzip"],
+    correct:1,
+    explanation:"Solidaritätsprinzip: Beiträge nach Einkommen (nicht nach Risiko), alle zahlen solidarisch in einen Topf. Das Äquivalenzprinzip gilt dagegen in der PKV." },
+
+  { topic:"GKV", type:"Fallbeispiel", q:"Frau Huber arbeitet als Fachverkäuferin mit 2.850 €/Monat brutto. Welche KV-Wahl hat sie?",
+    context:"Fall 7: Frau Huber verdient deutlich unter der JAEG (6.450 €/Monat).",
+    options:["Freie Wahl zwischen GKV und PKV", "Nur GKV (versicherungspflichtig)", "Nur PKV möglich", "Familienversicherung beim Mann"],
+    correct:1,
+    explanation:"Da Frau Huber unter der JAEG verdient, ist sie versicherungspflichtig in der GKV. Ein Wechsel in die PKV ist nicht möglich – sie kann nur eine Zusatzversicherung abschließen." },
+
+  { topic:"GKV", type:"Rechenaufgabe", q:"Wie hoch ist der maximale Gesamtbeitrag (AG + AN) zur GKV ohne Zusatzbeitrag?",
+    context:"BBG 2026 = 5.812,50 € · Beitragssatz 14,6 %.",
+    options:["424,31 €", "636,47 €", "848,62 €", "912,50 €"],
+    correct:2,
+    explanation:"14,6 % von 5.812,50 € = 848,62 €. Das ist der gesamte GKV-Beitrag (AG + AN) bei einem Verdienst ab BBG." },
+
+  { topic:"GKV", type:"Grundwissen", q:"Welche dieser Einkünfte zählt NICHT zum JAEG-Einkommen?",
+    options:["VWL (Vermögenswirksame Leistungen)", "Pauschal vergütete Überstunden (Fixum)", "Kostenlose Berufskleidung", "Zweiter Minijob neben der Hauptbeschäftigung"],
+    correct:2,
+    explanation:"Sachleistungen wie kostenlose Berufskleidung und Essenszuschüsse zählen NICHT zum JAEG. Wohl aber: VWL, regelmäßige Sachbezüge, pauschal vergütete Überstunden, zweiter Minijob." },
+
+  { topic:"GKV", type:"Fallbeispiel", q:"Wer kann beitragsfrei in der GKV-Familienversicherung mitversichert werden?",
+    options:["Jeder Ehepartner", "Nur Kinder bis 18", "Ehepartner & Kinder ohne nennenswertes EK", "Nur Studenten"],
+    correct:2,
+    explanation:"Ehepartner und Kinder ohne eigenes Einkommen (oder nur Minijob) sind beitragsfrei mitversichert. Das ist ein großer Vorteil der GKV gegenüber der PKV." },
+
+  // ============== PKV (10) ==============
+  { topic:"PKV", type:"Grundwissen", q:"Welche Personengruppe kann sich NICHT in der PKV versichern?",
+    options:["Selbstständige", "Beamte", "AN unter JAEG mit Pflichtversicherung", "AN über JAEG"],
+    correct:2,
+    explanation:"AN unter JAEG sind in der GKV pflichtversichert und können nicht in die PKV wechseln. Selbstständige, Beamte und Gutverdiener (AN über JAEG) haben dagegen die Wahl." },
+
+  { topic:"PKV", type:"Grundwissen", q:"Was bedeutet 'substitutive' Krankenversicherung?",
+    options:["Sie ergänzt die GKV", "Sie ersetzt die GKV-Pflicht", "Sie ist nur für Selbstständige", "Sie wird vom Staat finanziert"],
+    correct:1,
+    explanation:"Substitutiv = ersetzend. Die PKV erfüllt die Krankenversicherungspflicht in Deutschland ANSTELLE der GKV. Deshalb gelten besondere Pflichten (z. B. Basistarif)." },
+
+  { topic:"PKV", type:"Grundwissen", q:"Wonach richten sich die PKV-Beiträge?",
+    options:["Nur nach dem Einkommen", "Nach Alter, Gesundheit, Leistungen", "Nach dem Wohnort", "Nach der Familiengröße"],
+    correct:1,
+    explanation:"Äquivalenzprinzip: Beitrag richtet sich nach Alter beim Eintritt, Gesundheitszustand und gewünschten Leistungen – NICHT nach dem Einkommen." },
+
+  { topic:"PKV", type:"Grundwissen", q:"Welche Pflicht hat jede substitutive PKV?",
+    options:["Familienversicherung anbieten", "Basistarif anbieten (≈ GKV-Niveau)", "Beiträge nach Einkommen erheben", "Aufnahmestopp ab 50 Jahren"],
+    correct:1,
+    explanation:"Jede substitutive PKV muss einen Basistarif anbieten, dessen Leistungen im Wesentlichen denen der GKV entsprechen – damit niemand ohne Krankenversicherung dasteht." },
+
+  { topic:"PKV", type:"Rechenaufgabe", q:"Wie hoch ist der maximale AG-Zuschuss zur PKV im Jahr 2026?",
+    context:"Max. AG-Anteil = halber GKV-Höchstbeitrag inkl. halbem Zusatzbeitrag von 2,9 %.",
+    options:["424,31 €", "508,59 €", "613,22 €", "748,65 €"],
+    correct:1,
+    explanation:"(7,3 % + 1,45 %) = 8,75 % von der BBG 5.812,50 € = 508,59 €. Plus 104,63 € für die Pflegeversicherung (1,8 % von BBG)." },
+
+  { topic:"PKV", type:"Grundwissen", q:"Wie hoch ist der Vorsorgezuschlag in der PKV?",
+    options:["5 % auf den Bruttobeitrag", "10 % auf den Bruttobeitrag", "15 % auf den Tarifbeitrag", "20 % auf den Risikoanteil"],
+    correct:1,
+    explanation:"10 % Vorsorgezuschlag auf den Bruttobeitrag. Gesetzlich vorgeschrieben für alle Krankheitskostentarife vom 21. bis zum 60. Lebensjahr. Nicht für Zusatzversicherungen oder Risikozuschläge." },
+
+  { topic:"PKV", type:"Grundwissen", q:"Was sind 'Alterungsrückstellungen' in der PKV?",
+    options:["Pension für die Versicherten", "Spar-Anteil im Beitrag für höhere Kosten im Alter", "Rückzahlungen bei Schadensfreiheit", "Reserven für Großschäden"],
+    correct:1,
+    explanation:"Der Beitrag enthält einen Sparanteil. Junge zahlen mehr als nötig, der Sparteil wird angesammelt (mit Zinsen) und im Alter verbraucht. Ziel: stabilere Beiträge im Alter." },
+
+  { topic:"PKV", type:"Fallbeispiel", q:"Herr Huber verdient seit 2009 über JAEG und ist freiwillig in GKV. Kann er in die PKV wechseln?",
+    context:"Fall 7: Herr Huber ist Angestellter, freiwillig GKV-versichert (über JAEG).",
+    options:["Nein, er ist GKV-pflichtig", "Ja, jederzeit unter Einhaltung der Kündigungsfrist", "Nur mit 55+ Jahren", "Nur mit ärztlicher Bescheinigung"],
+    correct:1,
+    explanation:"Da Herr Huber über der JAEG verdient, ist er versicherungsfrei und nur freiwillig in der GKV. Er kann unter Einhaltung der Kündigungsfrist jederzeit in die PKV wechseln." },
+
+  { topic:"PKV", type:"Fallbeispiel", q:"Dr. Übelein (34, Steuerberater) und Frau (29, nicht berufstätig) wollen in die PKV. Möglich?",
+    context:"Situation 1: Dr. Übelein ist selbstständig, Frau Andrea nicht berufstätig.",
+    options:["Nein, beide GKV-pflichtig", "Ja, beide können in PKV", "Nur er kann in PKV", "Nur sie kann in PKV"],
+    correct:1,
+    explanation:"Selbstständige sind versicherungsfrei – Dr. Übelein kann in die PKV. Seine Frau (ohne eigenes Einkommen) kann ebenfalls in die PKV oder freiwilliges Mitglied der GKV werden." },
+
+  { topic:"PKV", type:"Grundwissen", q:"Welche Rechte hat der VN in der substitutiven PKV (§ 146 VAG)?",
+    options:["Kündigung jederzeit ohne Frist", "Beitragsrückerstattung garantiert", "Recht auf Tarifwechsel + Mitnahme Alterungsrückstellungen", "Anspruch auf Familienversicherung"],
+    correct:2,
+    explanation:"§ 146 VAG: Tarifwechselrecht, (teilweise) Mitnahme der Alterungsrückstellungen, Alterungsrückstellungen müssen gebildet werden, ordentliches Kündigungsrecht des VR ist ausgeschlossen." },
+
+  // ============== Beihilfe (10) ==============
+  { topic:"Beihilfe", type:"Grundwissen", q:"Wie hoch ist die Beihilfe für den Beamten selbst (ohne Kinder)?",
+    options:["30 %", "50 %", "70 %", "100 %"],
+    correct:1,
+    explanation:"50 % Beihilfe für den Beamten selbst. Bei 2 oder mehr berücksichtigungsfähigen Kindern erhöht sich der Anspruch auf 70 %." },
+
+  { topic:"Beihilfe", type:"Grundwissen", q:"Wie hoch ist die Beihilfe für berücksichtigungsfähige Kinder?",
+    options:["50 %", "70 %", "80 %", "100 %"],
+    correct:2,
+    explanation:"80 % Beihilfe für jedes berücksichtigungsfähige Kind – solange Kindergeldanspruch besteht (i.d.R. bis 25. Lj. bei Ausbildung)." },
+
+  { topic:"Beihilfe", type:"Grundwissen", q:"Bis zu welchem Einkommen ist ein Ehegatte 'berücksichtigungsfähig'?",
+    options:["Bis 15.000 €", "Bis 21.832 € (2025)", "Bis 30.000 €", "Bis JAEG"],
+    correct:1,
+    explanation:"Bis 21.832 € (Stand 2025). Ist der Ehegatte berücksichtigungsfähig, erhält er 70 % Beihilfe – die restlichen 30 % können über PKV abgedeckt werden." },
+
+  { topic:"Beihilfe", type:"Fallbeispiel", q:"Herr Karakow (Beamter), Frau ohne EK, ein 5-jähriger Sohn. Wie verteilt sich die Beihilfe?",
+    context:"Familie Karakow: 1 Kind, Frau ohne Einkommen.",
+    options:["Er 50 %, sie 50 %, Kind 50 %", "Er 50 %, sie 70 %, Kind 80 %", "Er 70 %, sie 70 %, Kind 80 %", "Alle 70 %"],
+    correct:1,
+    explanation:"Beamter selbst: 50 % (weil nur 1 Kind). Ehefrau ohne EK: 70 %. Kind: 80 %. Hätten sie 2 Kinder, würde der Beamte selbst auf 70 % steigen." },
+
+  { topic:"Beihilfe", type:"Fallbeispiel", q:"Familie Kempinski: beide verbeamtet, 3 Kinder (2, 6, 9 J.). Familienzuschlag bei Frau Kempinski. Beihilfe?",
+    context:"Beide Beamte, 3 Kinder, Familienzuschlag bekommt die Frau.",
+    options:["Er 50 %, sie 70 %, Kinder 80 %", "Beide 70 %, Kinder 80 %", "Beide 50 %, Kinder 80 %", "Beide 80 %, Kinder 80 %"],
+    correct:0,
+    explanation:"Frau Kempinski bekommt 70 % (Familienzuschlag → bei 2+ Kindern). Er bekommt 50 % (kein Familienzuschlag bei ihm). Kinder: jeweils 80 %." },
+
+  { topic:"Beihilfe", type:"Fallbeispiel", q:"Frau Dercho (Beamtin), Mann GKV-Angestellter, 2 Kinder mit Kindergeld. Beihilfe?",
+    context:"Frau Dercho ist beihilfeberechtigt. Herr Dercho als GKV-Versicherter hat KEINEN Beihilfeanspruch über sie (da er selbst über Einkommensgrenze).",
+    options:["Sie 50 %, er 70 %, Kinder 80 %", "Sie 70 %, er 70 %, Kinder 80 %", "Sie 70 %, er hat keinen Anspruch, Kinder 80 %", "Sie 50 %, er hat keinen Anspruch, Kinder 80 %"],
+    correct:2,
+    explanation:"Frau Dercho: 70 % (2 Kinder). Herr Dercho: KEIN Beihilfeanspruch über sie, da er als Angestellter selbst berufstätig ist und über der Einkommensgrenze verdient. Kinder: 80 %." },
+
+  { topic:"Beihilfe", type:"Fallbeispiel", q:"Frau Meisner (Beamtin, alleinerziehend), Tochter Marie (19) beginnt Beamtenanwärter-Ausbildung. Was ändert sich?",
+    context:"Marie wird als Anwärterin selbst beihilfeberechtigt.",
+    options:["Beide bleiben gleich", "Mutter 50 %, Tochter 50 % (eigene Beihilfe)", "Mutter 70 %, Tochter 80 %", "Mutter 30 %, Tochter 100 %"],
+    correct:1,
+    explanation:"Marie hat als Beamtenanwärterin einen EIGENEN Beihilfeanspruch von 50 %. Mutter bleibt bei 50 %, da Marie als Kind weiterhin zählt. Aber Marie ist nun selbst beihilfeberechtigt." },
+
+  { topic:"Beihilfe", type:"Grundwissen", q:"Wie hoch ist der Beihilfeanspruch eines Versorgungsempfängers (Pensionärs)?",
+    options:["50 %", "70 %", "80 %", "100 %"],
+    correct:1,
+    explanation:"70 % Beihilfe für Versorgungsempfänger (Pensionäre). Die restlichen 30 % können über die PKV abgesichert werden." },
+
+  { topic:"Beihilfe", type:"Fallbeispiel", q:"Frau Emmerling wechselt von Angestellter (Siemens, 59.500 €) zur Beamtin im Referendariat. KV-Möglichkeiten?",
+    context:"Fall 6: Bisher GKV-pflichtversichert (unter JAEG). Jetzt Wechsel zu Beamtin → Beihilfeanspruch 50 %.",
+    options:["Muss in GKV bleiben", "PKV-Restkostentarif ODER freiwillig in GKV", "Nur PKV-Vollversicherung", "Familienversicherung beim Mann"],
+    correct:1,
+    explanation:"Als Beamtin ist sie versicherungsfrei und hat 50 % Beihilfe. Sie kann: 1) in PKV mit Restkostentarif (50 %), 2) als freiwilliges Mitglied in der GKV bleiben (aber meist nicht sinnvoll wg. doppelter Beitragslast)." },
+
+  { topic:"Beihilfe", type:"Fallbeispiel", q:"Frau Wagner (Beamtin) nimmt ein Jahr Elternzeit. Was passiert mit Beihilfe und PKV?",
+    context:"Während der Elternzeit, keine Beschäftigung.",
+    options:["Beihilfe entfällt, PKV bleibt", "Beihilfe auf 70 % erhöht, PKV bleibt", "Beide ruhen", "GKV-Wechsel möglich"],
+    correct:1,
+    explanation:"In der Elternzeit erhöht sich der Beihilfeanspruch auf 70 %. Die PKV bleibt bestehen (Beitrag weiterhin zu zahlen, kein AG-Zuschuss)." },
+
+  // ============== VPflicht (10) ==============
+  { topic:"VPflicht", type:"Grundwissen", q:"Wie hoch ist die JAEG 2026?",
+    options:["66.600 €/Jahr", "69.300 €/Jahr", "77.400 €/Jahr", "101.400 €/Jahr"],
+    correct:2,
+    explanation:"JAEG 2026: 77.400 €/Jahr (6.450 €/Monat). Verdient ein AN darüber, ist er versicherungsfrei und kann in die PKV wechseln." },
+
+  { topic:"VPflicht", type:"Grundwissen", q:"Was ist der Unterschied zwischen JAEG und BBG?",
+    options:["Gibt keinen", "JAEG = Wechsel-Grenze in PKV, BBG = Höchstbeitragsgrenze", "BBG = Mindestbeitrag, JAEG = Höchstbeitrag", "JAEG für AN, BBG für Selbstständige"],
+    correct:1,
+    explanation:"JAEG: Grenze für KV-Wahlrecht (darüber → PKV-Wechsel möglich). BBG: Grenze für Beitragsberechnung (Einkommen darüber wird nicht mehr verbeitragt)." },
+
+  { topic:"VPflicht", type:"Rechenaufgabe", q:"Dr. Bogdanova: 5.650 € brutto + 30 € VWL + Weihnachtsgeld (60 % MG) + 1.150 € Bereitschaft. Wie hoch ist das JAEG-Einkommen?",
+    context:"Aufgabe 1: Stundenlohn-Überstunden und Sachbezüge (Essen, Kleidung) zählen NICHT zum JAEG.",
+    options:["67.800 €", "78.150 €", "85.350 €", "92.550 €"],
+    correct:2,
+    explanation:"Brutto: 5.650 × 12 = 67.800 €. VWL: 30 × 12 = 360 €. Weihnachtsgeld: 5.650 × 0,6 = 3.390 €. Bereitschaft: 1.150 × 12 = 13.800 €. Summe: 85.350 €. Überstunden (variabel) und Sachbezüge zählen NICHT." },
+
+  { topic:"VPflicht", type:"Rechenaufgabe", q:"Mitri Sirin: 4.880 € × 13 + 2.750 € Urlaubsgeld + 40 € VWL + 80 € Familienzuschlag + 4.500 € Gewinnbeteiligung. JAEG?",
+    context:"Aufgabe 2: Familienzuschläge und unregelmäßige Gewinnbeteiligungen zählen NICHT zum JAEG.",
+    options:["63.440 €", "66.670 €", "71.170 €", "72.130 €"],
+    correct:1,
+    explanation:"4.880 × 13 = 63.440 €. + 2.750 € Urlaubsgeld. + 40 × 12 = 480 € VWL. = 66.670 €. Familienzuschlag (kein AN-Entgelt) und Gewinnbeteiligung (unregelmäßig) bleiben außen vor." },
+
+  { topic:"VPflicht", type:"Grundwissen", q:"Welche Einkünfte zählen zum JAEG?",
+    options:["Nur das Bruttogehalt", "Brutto + VWL + reg. Sachbezüge + pauschale Überstunden + 2. Minijob", "Alle Einkünfte inkl. Mieteinnahmen", "Nur regelmäßiges Einkommen ohne Sonderzahlungen"],
+    correct:1,
+    explanation:"Zum JAEG zählen: Bruttogehalt + VWL + regelmäßige Sachbezüge + pauschal vergütete Überstunden (Fixum) + zweiter und jeder weitere Minijob. NICHT: Sachleistungen (Essen, Kleidung), einmalige Boni." },
+
+  { topic:"VPflicht", type:"Fallbeispiel", q:"Herr Köhler (58) und Frau Köhler (56), beide seit 15 J. in PKV. Frau Köhler beginnt Teilzeit (2.500 €/Mon). Wechsel in GKV?",
+    context:"Aufgabe 2a: Beide über 55, seit langem in PKV. Frau Köhler wird teilzeitbeschäftigt.",
+    options:["Ja, sie wird GKV-pflichtig", "Nein, sie bleibt versicherungsfrei", "Nur wenn Mann auch wechselt", "Nur mit ärztlichem Attest"],
+    correct:1,
+    explanation:"Sie ist über 55 und war länger als 5 Jahre in der PKV → versicherungsfrei. Sie MUSS in der PKV bleiben (auch wenn sie jetzt unter JAEG verdient)." },
+
+  { topic:"VPflicht", type:"Fallbeispiel", q:"Frau Henningsen (56) war 25 Jahre selbstständig in PKV, wird jetzt Angestellte (52.000 €). Rückkehr GKV?",
+    context:"Aufgabe 2b: Über 55, 25 Jahre selbstständig in PKV, jetzt unter JAEG.",
+    options:["Ja, GKV-pflichtig durch Anstellung", "Nein, versicherungsfrei wegen 55+ Regel", "Nur teilweise möglich", "Nur über Familienversicherung"],
+    correct:1,
+    explanation:"Über 55, in den letzten 5 J. nicht GKV-versichert (sondern selbstständig). Sie bleibt versicherungsfrei in der PKV – Rückkehr in die GKV nicht möglich." },
+
+  { topic:"VPflicht", type:"Grundwissen", q:"Was gilt für Beamte bei der Krankenversicherung?",
+    options:["Pflichtversichert in GKV", "Versicherungsfrei in GKV, meist PKV + Beihilfe", "Frei wählbar zwischen GKV/PKV", "Versicherungspflichtig in der PKV"],
+    correct:1,
+    explanation:"Beamte sind versicherungsfrei in der GKV. Sie haben Beihilfeanspruch vom Dienstherrn und schließen für den Rest eine PKV (Restkostentarif) ab." },
+
+  { topic:"VPflicht", type:"Fallbeispiel", q:"Wirkt sich Frau Emmerlings Wechsel zur Beamtin auf die KV von Herrn Emmerling aus?",
+    context:"Fall 6c: Herr Emmerling verdient 56.000 €/Jahr (unter JAEG), ist GKV-pflichtversichert.",
+    options:["Ja, er wird PKV-pflichtig", "Ja, er bekommt Beihilfe", "Nein, er bleibt GKV-pflichtig", "Er muss in Familienversicherung"],
+    correct:2,
+    explanation:"Sein Einkommen (56.000 €) liegt unter der JAEG (77.400 €). Er bleibt GKV-pflichtversichert. Er hat auch KEINEN Beihilfeanspruch über seine Frau (eigenes Einkommen zu hoch)." },
+
+  { topic:"VPflicht", type:"Fallbeispiel", q:"Anna-Maria (7), Mutter wird Beamtin (PKV+Beihilfe), Vater GKV-Angestellter. Wo kann sie versichert werden?",
+    context:"Fall 6d: Vater GKV-pflichtversichert, Mutter Beamtin mit Beihilfeanspruch.",
+    options:["Nur PKV mit Mutter", "Nur GKV beim Vater", "Beihilfe (80%) + PKV-Tarif ODER GKV-FamV beim Vater", "Eigene Versicherung nötig"],
+    correct:2,
+    explanation:"Über die Mutter: Beihilfe (80 %) + 20 % PKV-Restkostentarif. ODER: weiterhin GKV-Familienversicherung beim Vater (kostengünstig, weil Mutter unter JAEG verdient und nicht mehr als Vater)." },
+
+  // ============== KTG (10) ==============
+  { topic:"KTG", type:"Grundwissen", q:"Wie lange zahlt der AG Entgeltfortzahlung im Krankheitsfall?",
+    options:["4 Wochen", "6 Wochen (42 Tage)", "8 Wochen", "12 Wochen"],
+    correct:1,
+    explanation:"6 Wochen (42 Tage) volle Entgeltfortzahlung durch den AG. Ab dem 43. Tag zahlt die GKV Krankengeld bzw. setzt das private KTG ein." },
+
+  { topic:"KTG", type:"Grundwissen", q:"Wie hoch ist das Krankengeld der GKV?",
+    options:["50 % vom Brutto, max. 80 % netto", "60 % vom Brutto, max. 70 % netto", "70 % vom Brutto, max. 90 % netto", "100 % vom Netto"],
+    correct:2,
+    explanation:"70 % des Bruttoarbeitsentgelts (bis BBG), maximal 90 % des Nettogehalts. Davon werden noch 50 % der SV-Beiträge (RV, AL, PflV) abgezogen." },
+
+  { topic:"KTG", type:"Grundwissen", q:"Wie lange wird GKV-Krankengeld maximal gezahlt?",
+    options:["52 Wochen in 2 Jahren", "78 Wochen in 3 Jahren", "104 Wochen in 4 Jahren", "Unbegrenzt"],
+    correct:1,
+    explanation:"Max. 78 Wochen innerhalb von 3 Jahren wegen derselben Krankheit. Danach setzt ggf. Erwerbsminderungsrente ein." },
+
+  { topic:"KTG", type:"Rechenaufgabe", q:"Herr Keller (46, AN), Brutto 5.800 €, Netto 3.290 €. Welcher Wert ist Berechnungsgrundlage fürs Krankengeld?",
+    context:"GKV: 70 % vom Brutto bis BBG, max. 90 % Netto. Verglichen werden 70 % Brutto, 70 % BBG, 90 % Netto.",
+    options:["4.130 € (70 % vom Brutto)", "4.068,75 € (70 % BBG)", "2.961 € (90 % Netto)", "5.800 €"],
+    correct:2,
+    explanation:"70 % von 5.800 € = 4.130 €. 70 % BBG = 4.068,75 €. 90 % Netto = 2.961 €. Niedrigster Wert (= Berechnungsgrundlage): 2.961 € (90 % Netto)." },
+
+  { topic:"KTG", type:"Rechenaufgabe", q:"Herr Keller: Berechnungsgrundlage 2.961 €. Welcher Betrag wird nach Abzug der SV-Beiträge ausgezahlt?",
+    context:"50 % der SV-Beiträge (RV 9,3 + AL 1,3 + PflV 2,4 = 13 %) werden vom Krankengeld abgezogen.",
+    options:["2.576,07 €", "2.961 €", "2.420,15 €", "3.290 €"],
+    correct:0,
+    explanation:"13 % von 2.961 € = 384,93 € SV-Anteil. Ausgezahltes Krankengeld: 2.961 - 384,93 = 2.576,07 €. Versorgungslücke zum Netto (3.290 €): 713,93 €/Monat." },
+
+  { topic:"KTG", type:"Rechenaufgabe", q:"Herr Kellers monatliche Versorgungslücke beträgt 713,93 €. Wie hoch ist der KTG-Bedarf pro Tag?",
+    context:"Versorgungslücke / 30 Tage = Tagesbedarf KTG.",
+    options:["~10 €/Tag", "~15 €/Tag", "~25 €/Tag", "~50 €/Tag"],
+    correct:2,
+    explanation:"713,93 / 30 = 23,80 € → aufgerundet ~25 €/Tag KTG-Bedarf. Da KTG meist in 5er-Schritten verkauft wird, 25 €/Tag passend." },
+
+  { topic:"KTG", type:"Grundwissen", q:"Ab welchem Tag beginnt das PKV-Krankentagegeld typischerweise bei GKV-Versicherten?",
+    options:["Ab dem 1. Tag", "Ab dem 15. Tag", "Ab dem 22. Tag", "Ab dem 43. Tag"],
+    correct:3,
+    explanation:"Ab dem 43. Tag – wegen Bereicherungsverbot (Lohnfortzahlung 42 Tage). Frühere Karenz nur für nicht-pflichtversicherte AN oder Selbstständige möglich." },
+
+  { topic:"KTG", type:"Fallbeispiel", q:"Welche Versorgungssituation hat ein GKV-versicherter Selbstständiger mit ermäßigtem Beitragssatz?",
+    context:"Ermäßigter Beitragssatz nach § 44 (2) Nr. 2 SGB V.",
+    options:["Krankengeld ab Tag 1", "Krankengeld ab 7. Woche", "KEIN Krankengeld", "Krankengeld nur halbe Höhe"],
+    correct:2,
+    explanation:"GKV-Selbstständige mit ermäßigtem Beitragssatz haben KEIN Krankengeld. Sie sollten dringend ein privates KTG abschließen, da bei Krankheit kein Einkommen fließt." },
+
+  { topic:"KTG", type:"Fallbeispiel", q:"Privat vollversicherter Selbstständiger – ab wann kann KTG bezahlt werden?",
+    options:["Erst ab 43. Tag", "Erst ab 7. Woche", "Ab frei wählbarem Tag (z. B. ab Tag 1)", "Gar nicht möglich"],
+    correct:2,
+    explanation:"PKV-Vollversicherte Selbstständige haben KEINE Lohnfortzahlung und können den KTG-Beginn frei wählen – häufig ab Tag 1 oder Tag 22, je nach Anbieter und gewünschter Karenz." },
+
+  { topic:"KTG", type:"Grundwissen", q:"Was ist das 'Bereicherungsverbot' beim Krankentagegeld?",
+    options:["Kein KTG bei Arbeitslosigkeit", "Gesamtleistung darf das Nettoeinkommen nicht übersteigen", "Nur eine KTG-Versicherung erlaubt", "KTG erst nach Wartezeit"],
+    correct:1,
+    explanation:"Bereicherungsverbot: Die Summe aus Krankengeld der GKV + privatem KTG + sonstigen Leistungen darf das Nettoeinkommen nicht übersteigen – damit der Versicherte nicht von Krankheit profitiert." },
+
+  // ============== Familie/Kinder (10) ==============
+  { topic:"Familie", type:"Fallbeispiel", q:"Herr Peters (PKV, über JAEG), Frau Peters (GKV, 36.000 €). Wo kann das Kind versichert werden?",
+    context:"Aufgabe 1a: Vater über JAEG in PKV, verdient mehr als Frau in GKV.",
+    options:["GKV beim Vater (FamV)", "GKV bei Mutter (FamV)", "PKV oder GKV gegen Beitrag (FamV nicht möglich)", "Privat über Großeltern"],
+    correct:2,
+    explanation:"Alle 4 Voraussetzungen zum Ausschluss aus GKV-FamV erfüllt: verheiratet, ein Elternteil PKV, PKV-Elternteil über JAEG, PKV-Elternteil verdient mehr. → Kind muss in PKV oder freiwillig gegen Beitrag in GKV." },
+
+  { topic:"Familie", type:"Fallbeispiel", q:"Frau Batic (Beamtin, 43.000 €), Herr Batic (GKV, 58.000 €). Wo kann das Kind versichert werden?",
+    context:"Aufgabe 1b: Mutter PKV/Beihilfe, aber unter JAEG. Vater GKV-pflichtversichert.",
+    options:["Nur PKV möglich", "GKV-FamV beim Vater oder PKV mit Beihilfe (80%)", "Nur GKV-FamV", "Eigene Versicherung"],
+    correct:1,
+    explanation:"Mutter ist zwar PKV-versichert, aber unter JAEG → eine Voraussetzung zum Ausschluss fehlt. Kind kann in GKV-FamV beim Vater ODER in PKV (mit 80 % Beihilfe = nur 20 % zu versichern)." },
+
+  { topic:"Familie", type:"Fallbeispiel", q:"Herr Kemet (selbstst., PKV, 50.000 €), Frau Kemet (GKV, 59.000 €). Wo kann das Kind versichert werden?",
+    context:"Aufgabe 1c: Vater PKV aber unter JAEG-Einkommen. Mutter GKV mit höherem Einkommen.",
+    options:["Nur PKV", "GKV-FamV beim Vater", "GKV-FamV bei der Mutter", "Eigene Versicherung notwendig"],
+    correct:2,
+    explanation:"Vater PKV, aber Einkommen unter JAEG UND geringer als das der Mutter. Damit fehlen Voraussetzungen für Ausschluss → Kind kann in GKV-FamV bei der Mutter." },
+
+  { topic:"Familie", type:"Grundwissen", q:"Welche 4 Voraussetzungen müssen erfüllt sein, damit ein Kind NICHT in GKV-FamV kann?",
+    options:["Beide Eltern PKV", "Eltern verheiratet + 1 PKV + PKV-EK über JAEG + PKV-EK > Partner-EK", "Kind älter als 18", "Mutter PKV-versichert"],
+    correct:1,
+    explanation:"Alle 4 müssen erfüllt sein: 1) Eltern verheiratet/verpartnert, 2) ein Elternteil in PKV, 3) PKV-Elternteil über JAEG, 4) PKV-Elternteil verdient mehr als der GKV-Elternteil. Fehlt EINE Voraussetzung → Kind kann in GKV-FamV." },
+
+  { topic:"Familie", type:"Grundwissen", q:"Was gilt für die Kindernachversicherung bei Geburt in der PKV?",
+    options:["Mit Risikoprüfung und Zuschlag", "Ohne Risikoprüfung, ohne Zuschlag, keine Wartezeit", "Wartezeit von 9 Monaten", "Nur über privaten Antrag"],
+    correct:1,
+    explanation:"Bei Geburt: KEINE Risikoprüfung, KEIN Risikozuschlag, KEINE Wartezeiten. Voraussetzung: Elternteil seit mind. 3 Mon. versichert, Anmeldung innerhalb 2 Mon. nach Geburt." },
+
+  { topic:"Familie", type:"Fallbeispiel", q:"Frau Plank ist seit 01.06.2021 in PKV. Sohn Leon kommt am 03.05.2025 mit Hüftdysplasie zur Welt. Versicherung möglich ohne Ausschlüsse?",
+    context:"Fall AB1: Mutter seit > 3 Mon. versichert, Kind hat angeborene Erkrankung.",
+    options:["Nein, Vorerkrankung ausgeschlossen", "Ja, ohne Risikoprüfung und ohne Ausschlüsse", "Ja, aber mit Risikozuschlag", "Nur in Basistarif"],
+    correct:1,
+    explanation:"Kindernachversicherung bei Geburt: KEINE Risikoprüfung, KEINE Ausschlüsse möglich (auch bei angeborenen Erkrankungen). Versicherungsschutz darf aber nicht höher sein als der eines Elternteils." },
+
+  { topic:"Familie", type:"Fallbeispiel", q:"Frau Plank will 2 Jahre später ein 10 Monate altes Kind aus der Ukraine adoptieren. Versicherung?",
+    context:"Adoptivkind: andere Regeln als bei Geburt.",
+    options:["Wie bei Geburt: keine Prüfung", "Mit Risikoprüfung, Zuschlag bis max. 100 %", "Adoption nicht versicherbar", "Wartezeit 12 Monate"],
+    correct:1,
+    explanation:"Bei Adoption: MIT Risikoprüfung und MIT Risikozuschlag (max. 100 %). Voraussetzungen und Fristen sonst gleich (Elternteil 3 Mon. vers., Anmeldung 2 Mon., rückwirkend)." },
+
+  { topic:"Familie", type:"Fallbeispiel", q:"Frau Wagner (Beamtin) nimmt 1 Jahr Elternzeit. Was passiert?",
+    context:"Bundesbeamtin, Elternzeit ohne Beschäftigung.",
+    options:["PKV ruht, Beihilfe entfällt", "PKV bleibt, Beihilfe steigt auf 70 %", "GKV-Wechsel zwingend", "Beitrag wird halbiert"],
+    correct:1,
+    explanation:"PKV bleibt bestehen (Beitrag weiterhin zahlen). Beihilfeanspruch erhöht sich auf 70 % – aus 50 % wird 70 %." },
+
+  { topic:"Familie", type:"Fallbeispiel", q:"Familie Leistner: beide Beamte, Frau geht 1 Jahr in Elternzeit. Was ändert sich?",
+    context:"Beide Beamte, sie ohne Beschäftigung in Elternzeit.",
+    options:["Nichts ändert sich", "Frau erhält 70 % Beihilfe (statt 50 %)", "Mann verliert Beihilfe", "Beide werden GKV-pflichtig"],
+    correct:1,
+    explanation:"Frau Leistner: Beihilfe steigt auf 70 % in der Elternzeit, PKV bleibt. Mann unverändert. Falls er nicht selbst auch in Elternzeit geht – auch er bleibt unverändert." },
+
+  { topic:"Familie", type:"Grundwissen", q:"Was passiert mit der GKV-Versicherung während der Elternzeit?",
+    options:["Beitragsfreie Mitversicherung bleibt bestehen", "Beitrag wird verdoppelt", "Wechsel in PKV zwingend", "Versicherung ruht"],
+    correct:0,
+    explanation:"In der GKV ist man in der Elternzeit beitragsfrei mitversichert. Im Gegensatz zur PKV (volle Beitragspflicht ohne AG-Zuschuss) ein klarer Vorteil der GKV." }
+];
+
+// ============================================================
+// STATE & RENDER
+// ============================================================
+
+let mode = 'overview';
+let filterTopic = 'Alle';
+let quizPool = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizScoreByTopic = {};
+let fcIndex = 0;
+let fcShowAnswer = false;
+
+const TOPICS = ['GKV', 'PKV', 'Beihilfe', 'VPflicht', 'KTG', 'Familie'];
+
+function initScoreMap() {
+  const m = {};
+  TOPICS.forEach(t => m[t] = [0, 0]);
+  return m;
+}
+
+function shuffle(a) {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function setMode(m) {
+  mode = m;
+  filterTopic = 'Alle';
+  quizPool = shuffle(allQuestions);
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  quizScoreByTopic = initScoreMap();
+  fcIndex = 0;
+  fcShowAnswer = false;
+  document.querySelectorAll('.mode-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['overview','flashcards','quiz'][i] === m);
+  });
+  render();
+}
+
+function setFilter(f) {
+  filterTopic = f;
+  if (mode === 'quiz') {
+    quizPool = shuffle(allQuestions);
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    quizScoreByTopic = initScoreMap();
+  } else {
+    fcIndex = 0;
+    fcShowAnswer = false;
+  }
+  render();
+}
+
+function getFilteredFlashcards() {
+  return filterTopic === 'Alle' ? flashcards : flashcards.filter(f => f.topic === filterTopic);
+}
+
+function getFilteredQuiz() {
+  return filterTopic === 'Alle' ? quizPool : quizPool.filter(q => q.topic === filterTopic);
+}
+
+function renderFilterRow() {
+  return `<div class="filter-row">
+    ${['Alle', ...TOPICS].map(f =>
+      `<button class="filter-btn ${filterTopic === f ? 'on' : ''}" onclick="setFilter('${f}')">${f}</button>`
+    ).join('')}
+  </div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (mode === 'overview') renderOverview(app);
+  else if (mode === 'flashcards') renderFlashcards(app);
+  else if (mode === 'quiz') renderQuiz(app);
+}
+
+function renderOverview(app) {
+  app.innerHTML = `
+    <div class="keyfacts">
+      <h3>📌 Wichtige Zahlen 2026</h3>
+      <div class="keyfacts-grid">
+        ${keyFacts2026.map(k => `
+          <div class="keyfact">
+            <div class="keyfact-label">${k.label}</div>
+            <div class="keyfact-value">${k.value}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="cards-grid">
+      ${topics.map(l => `
+        <div class="law-card">
+          <div class="icon">${l.icon}</div>
+          <h3>${l.name}</h3>
+          <ul>${l.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+function renderFlashcards(app) {
+  const filtered = getFilteredFlashcards();
+  if (filtered.length === 0) {
+    app.innerHTML = `<div class="fc-wrapper">${renderFilterRow()}<div class="flashcard"><div class="fc-text-q">Keine Karten in diesem Filter.</div></div></div>`;
+    return;
+  }
+  const card = filtered[fcIndex % filtered.length];
+  app.innerHTML = `
+    <div class="fc-wrapper">
+      ${renderFilterRow()}
+      <div class="flashcard" onclick="showFCAnswer()">
+        <div class="fc-label">Frage · ${card.topic}</div>
+        <div class="fc-text-q">${card.q}</div>
+        <div class="fc-hint">Tippen zum Aufdecken</div>
+      </div>
+      <div class="flashcard fc-answer ${fcShowAnswer ? 'show' : ''}">
+        <div class="fc-label">✓ Antwort</div>
+        <div class="fc-text-a">${card.a}</div>
+      </div>
+      <div class="fc-nav">
+        <button onclick="fcNav(-1)">← Zurück</button>
+        <button onclick="fcNav(1)">Weiter →</button>
+      </div>
+      <div class="fc-counter">${(fcIndex % filtered.length) + 1} von ${filtered.length}</div>
+    </div>`;
+}
+
+function showFCAnswer() { fcShowAnswer = true; render(); }
+
+function fcNav(dir) {
+  const filtered = getFilteredFlashcards();
+  if (filtered.length === 0) return;
+  fcIndex = (fcIndex + dir + filtered.length) % filtered.length;
+  fcShowAnswer = false;
+  render();
+}
+
+function renderQuiz(app) {
+  const filtered = getFilteredQuiz();
+  if (filtered.length === 0) {
+    app.innerHTML = `<div class="quiz-wrapper">${renderFilterRow()}<div class="question-card"><div class="q-text">Keine Fragen in diesem Filter.</div></div></div>`;
+    return;
+  }
+  if (quizIndex >= filtered.length) { renderResult(app, filtered); return; }
+  const q = filtered[quizIndex];
+  const progress = (quizIndex / filtered.length) * 100;
+  app.innerHTML = `
+    <div class="quiz-wrapper">
+      ${renderFilterRow()}
+      <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="question-card">
+        <div class="q-meta">
+          <span>${q.topic} · Frage ${quizIndex+1} / ${filtered.length}</span>
+          <span class="q-type-badge">${q.type}</span>
+        </div>
+        ${q.context ? `<div class="q-context"><strong>📋 Sachverhalt:</strong> ${q.context}</div>` : ''}
+        <div class="q-text">${q.q}</div>
+        <div class="options">
+          ${q.options.map((o, i) => `
+            <button class="option-btn" id="opt-${i}" onclick="answerQuiz(${i})">${o}</button>
+          `).join('')}
+        </div>
+        <div class="explanation" id="explanation"><strong>Erklärung:</strong> ${q.explanation}</div>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+        ${quizIndex+1 < filtered.length ? 'Nächste Frage →' : 'Ergebnis anzeigen'}
+      </button>
+    </div>`;
+}
+
+function answerQuiz(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const filtered = getFilteredQuiz();
+  const q = filtered[quizIndex];
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  document.getElementById(`opt-${q.correct}`).classList.add('correct');
+  if (idx !== q.correct) {
+    document.getElementById(`opt-${idx}`).classList.add('wrong');
+  } else {
+    quizScore++;
+    quizScoreByTopic[q.topic][0]++;
+  }
+  quizScoreByTopic[q.topic][1]++;
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion() { quizIndex++; quizAnswered = false; render(); }
+
+function renderResult(app, filtered) {
+  const total = filtered.length;
+  const pct = Math.round((quizScore / total) * 100);
+  const emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📚';
+  const msg = pct >= 80 ? 'Sehr gut! Den Test bestehst du.' : pct >= 60 ? 'Solide Basis. Noch eine Runde!' : 'Mehr üben – du schaffst das!';
+  const color = pct >= 80 ? 'var(--green)' : pct >= 60 ? 'var(--yellow)' : 'var(--accent2)';
+
+  const barsHTML = Object.entries(quizScoreByTopic).map(([topic, [c, t]]) => {
+    if (!t) return '';
+    const p = Math.round((c/t) * 100);
+    const col = p >= 80 ? 'var(--green)' : p >= 60 ? 'var(--yellow)' : 'var(--accent2)';
+    return `<div class="result-bar-item">
+      <div class="result-bar-label"><span>${topic}</span><span>${c}/${t}</span></div>
+      <div class="result-bar-bg"><div class="result-bar-fill" style="width:${p}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="result-card">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-score" style="color:${color}">${pct}%</div>
+      <div class="result-label">${quizScore} von ${total} richtig · ${msg}</div>
+      <div class="result-bars">${barsHTML}</div>
+      <button class="restart-btn" onclick="setMode('quiz')">Quiz wiederholen</button>
+    </div>`;
+
+  setTimeout(() => {
+    document.querySelectorAll('.result-bar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => el.style.width = w, 50);
+    });
+  }, 100);
+}
+
+// INIT
+quizScoreByTopic = initScoreMap();
+quizPool = shuffle(allQuestions);
+render();
+</script>
+
+</body>
+</html>
